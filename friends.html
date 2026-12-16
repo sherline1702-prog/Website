@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff"><meta name="description" content="Birthday wishes from Sujith's friends.">
+  <title>Friends — For Sujith, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body data-page="friends">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-seal">S</span><span>SUJITH'S<br><small>BIRTHDAY STORY</small></span></a>
+    <nav class="main-nav" aria-label="Birthday pages"><a href="index.html"><span>⌂</span> HOME</a><a href="people.html"><span>♡</span> FAMILY</a><a href="girlfriend.html"><span>♡</span> CAROLINE</a><a class="current" href="friends.html"><span>♧</span> FRIENDS</a><a href="game.html"><span>▦</span> PUZZLE</a><a href="my-photos.html"><span>▧</span> MY PHOTOS</a><a href="letter.html"><span>✉</span> LETTER</a><a href="celebration.html"><span>✹</span> FINALE</a></nav>
+    <button class="music-options-toggle" type="button" aria-label="Choose a song on YouTube">SONGS</button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main class="people-page">
+    <section class="page-masthead masthead-family"><p class="eyebrow">BIRTHDAY WISHES · 03</p><h1>From your<br><em>friends, with love.</em></h1><p>Little birthday wishes from your people.</p><span class="masthead-doodle">♡</span></section>
+    <section class="wishes-section">
+      <div class="wishes-intro"><p class="eyebrow">ALL FOR YOU</p><h2>Love from<br><em>your friends.</em></h2><p>Tap a name to read their birthday wish.</p><button class="outline-button" type="button" data-action="read-all">READ EVERY WISH <span>→</span></button><span class="handwritten">Happy birthday! ♡</span></div>
+      <div class="wish-wall" id="friend-grid" aria-label="Birthday wishes from six friends"></div>
+      <p class="wish-instructions">Tap a note to read the wish and see its photos.</p>
+    </section>
+    <section class="page-next"><span class="handwritten">ready for a little birthday challenge? ♡</span><a class="primary-button" href="game.html">NEXT: PHOTO PUZZLE <b>↗</b></a></section>
+  </main>
+  <footer class="site-footer"><a href="girlfriend.html">← CAROLINE</a><span>CHAPTER FIVE · FRIENDS</span><a href="game.html">NEXT: PHOTO PUZZLE →</a></footer>
+  <button class="floating-sparkle" type="button" data-action="sparkle-toast" aria-label="Send a little sparkle">✧</button><button class="back-top" type="button" aria-label="Back to top">↑</button><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="message-dialog" id="message-dialog"><button class="modal-close" type="button" data-close aria-label="Close wish">×</button><span class="modal-ornament">♡ ✧ ♡</span><p class="eyebrow">A BIRTHDAY WISH</p><h2></h2><p class="dialog-copy"></p><div class="friend-wish-voice" id="friend-wish-voice" hidden><p class="eyebrow" id="friend-wish-voice-label"></p><audio controls preload="none"></audio></div><div class="friend-wish-photos" id="friend-wish-photos" hidden></div><button class="text-button" type="button" data-close>KEEP EXPLORING ↗</button></dialog>
+</body>
+</html>

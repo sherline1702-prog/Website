@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "surpriseSessions": {
+      "$sessionId": {
+        ".read": "data.child('createdAt').isNumber() && data.child('createdAt').val() > now - 600000",
+        ".write": "(!data.exists() && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() > now - 600000 && newData.child('scanned').val() === false) || (data.child('createdAt').isNumber() && data.child('createdAt').val() > now - 600000 && data.child('scanned').val() === false && newData.child('scanned').val() === true && newData.child('createdAt').val() === data.child('createdAt').val()) || (data.child('createdAt').isNumber() && data.child('createdAt').val() > now - 600000 && !newData.exists())",
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "scanned": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

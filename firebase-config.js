@@ -1,0 +1,5 @@
+window.BIRTHDAY_FIREBASE_CONFIG = {
+  databaseURL: ""
+};
+
+window.BIRTHDAY_SURPRISE_PASSWORD = "SUJITH20";

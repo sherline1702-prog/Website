@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff"><meta name="description" content="Make a birthday wish for Sujith's twentieth.">
+  <title>Make a Wish — For Sujith, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body data-page="celebration">
+  <audio class="birthday-voice" src="assets/happy-birthday-sujith.wav" preload="auto"></audio>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-seal">S</span><span>SUJITH'S<br><small>BIRTHDAY STORY</small></span></a>
+    <nav class="main-nav" aria-label="Birthday pages"><a href="index.html"><span>⌂</span> HOME</a><a href="people.html"><span>♡</span> FAMILY</a><a href="girlfriend.html"><span>♡</span> CAROLINE</a><a href="friends.html"><span>♧</span> FRIENDS</a><a href="game.html"><span>▦</span> PUZZLE</a><a href="my-photos.html"><span>▧</span> MY PHOTOS</a><a href="letter.html"><span>✉</span> LETTER</a><a class="current" href="celebration.html"><span>✹</span> FINALE</a></nav>
+    <button class="music-options-toggle" type="button" aria-label="Choose a song on YouTube">SONGS</button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main class="celebration-page">
+    <section class="page-masthead masthead-celebration"><p class="eyebrow">CHAPTER 07 · THE BIG FINISH</p><h1>Make a<br><em>birthday wish.</em></h1><p>Close your eyes, make a wish, and blow out the candles.</p><span class="masthead-doodle">✧</span></section>
+    <section class="cake-section">
+      <div class="cake-copy"><p class="eyebrow">YOUR BIRTHDAY</p><h2>Make a wish,<br><em>Sujith.</em></h2><p>Close your eyes, make a wish, then blow out the candles.</p><button class="primary-button" type="button" data-action="make-wish">MAKE A WISH <span>✧</span></button><button class="outline-button" type="button" data-action="blow-candles">BLOW OUT THE CANDLES <span>♡</span></button><p class="wish-reveal" aria-live="polite" hidden>Wishing you the happiest year! ✨</p></div>
+      <div class="cake-scene"><span class="cake-sparkle sparkle-a">✧</span><span class="cake-sparkle sparkle-b">✦</span><div class="birthday-cake" aria-label="Birthday cake with two candles"><div class="number-candle"><span>2</span><i></i></div><div class="number-candle"><span>0</span><i></i></div><div class="icing"></div><div class="cake-layer cake-upper"></div><div class="cake-layer cake-lower"></div><div class="cake-plate"></div></div><span class="handwritten cake-note">make it a good one ♡</span></div>
+    </section>
+    <section class="gift-section">
+      <div class="gift-intro"><p class="eyebrow">ONE MORE SURPRISE</p><h2>A little gift<br><em>for you.</em></h2><p>Go on, open it!</p></div>
+      <button class="gift-button" type="button" data-action="open-gift" aria-label="Open the birthday gift"><span class="gift-lid"></span><span class="gift-box"><i></i><b></b></span><span class="gift-bow">♡</span><span class="gift-caption">TAP TO OPEN</span></button>
+    </section>
+    <section class="finale-memories" aria-labelledby="finale-memories-title">
+      <div class="gallery-heading"><p class="eyebrow">MEMORIES TO KEEP CLOSE</p><h2 id="finale-memories-title">A photo reel, just for you.</h2><p>Scroll through the memories. Tap any photo to see it up close.</p></div>
+      <div class="finale-memory-gallery" id="finale-memory-photos" aria-label="Sujith's photos"></div>
+    </section>
+    <section class="grand-finale" id="grand-finale">
+      <div class="finale-copy"><p class="eyebrow">HAPPY 20TH BIRTHDAY</p><span class="finale-number">20</span><h2>Here’s to you,<br><em>Sujith.</em></h2><p>Wishing you lots of love, laughter, and happy days ahead.</p><p class="handwritten">Have the best birthday! ♡</p><div class="finale-actions"><a class="outline-button" href="letter.html">YOUR LETTER <span>↗</span></a><a class="outline-button" href="people.html">FAMILY <span>♡</span></a>
+      <a class="outline-button" href="girlfriend.html">CAROLINE <span>♡</span></a><a class="outline-button" href="friends.html">FRIENDS <span>♧</span></a><a class="outline-button" href="my-photos.html">MY PHOTOS <span>▧</span></a><a class="outline-button" href="index.html">HOME <span>↻</span></a></div></div>
+    </section>
+    <section class="review-section" id="birthday-review">
+      <div class="review-copy"><p class="eyebrow">ONE LAST THING</p><h2>Did you<br><em>like it?</em></h2><p>Tell us what made you smile.</p></div>
+      <form class="review-form" id="site-review-form">
+        <label for="review-feeling">How are you feeling?</label>
+        <select id="review-feeling" name="feeling" required>
+          <option value="">Choose one…</option>
+          <option>Happy</option><option>Surprised</option><option>Emotional</option><option>Grateful</option><option>Other</option>
+        </select>
+        <label for="review-message">Your review</label>
+        <textarea id="review-message" name="message" rows="4" maxlength="600" placeholder="Write a little note…" required></textarea>
+        <button class="primary-button" type="submit">SAVE NOTE <span>♡</span></button>
+        <button class="text-button review-share" type="button" data-action="share-review" hidden>SHARE MY REVIEW ↗</button>
+        <p class="review-status" id="review-status" aria-live="polite"></p>
+        <p class="review-privacy">Your note stays in this browser.</p>
+      </form>
+    </section>
+    <section class="page-next"><span class="handwritten">want to enjoy the story one more time? ♡</span><a class="primary-button" href="index.html">BACK TO HOME <b>↗</b></a></section>
+  </main>
+  <footer class="site-footer"><a href="letter.html">← THE LETTER</a><span>MADE WITH LOVE · KEPT FOREVER</span><a href="index.html">BACK TO HOME →</a></footer>
+  <button class="floating-sparkle" type="button" data-action="sparkle-toast" aria-label="Send a little sparkle">✧</button><button class="back-top" type="button" aria-label="Back to top">↑</button><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="gift-video-dialog" id="gift-video-dialog" aria-label="Birthday surprise video">
+    <div class="gift-video-stage" id="gift-video-stage">
+      <button class="gift-video-close" type="button" data-close-gift-video aria-label="Close birthday video">×</button>
+      <video class="gift-surprise-video" id="gift-surprise-video" data-src="assets/surprise-video.mp4" controls playsinline preload="none" aria-label="Sujith's birthday surprise video"></video>
+      <p class="gift-video-status" id="gift-video-status" role="status" aria-live="polite">Your birthday surprise is opening…</p>
+    </div>
+  </dialog>
+  <dialog class="message-dialog" id="message-dialog"><button class="modal-close" type="button" data-close aria-label="Close message">×</button><span class="modal-ornament">✧ ♡ ✧</span><p class="eyebrow">JUST FOR YOU, SUJITH</p><h2></h2><p class="dialog-copy"></p><a class="primary-button" id="gift-home-surprise" href="index.html?open-surprise=1" hidden>OPEN THE HOME SURPRISE <b>↗</b></a><button class="text-button" type="button" data-close>KEEP THIS LITTLE SURPRISE ♡</button></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Sujith's photo gallery"><button class="modal-close" type="button" data-close aria-label="Close photo">×</button><button class="lightbox-arrow prev" type="button" aria-label="Previous photo">‹</button><figure><div class="lightbox-photo"></div><figcaption></figcaption></figure><span class="lightbox-count" aria-live="polite"></span><button class="lightbox-arrow next" type="button" aria-label="Next photo">›</button></dialog>
+  <dialog class="surprise-dialog candle-surprise" id="candle-surprise" aria-labelledby="candle-surprise-title">
+    <button class="modal-close" type="button" data-close aria-label="Close birthday surprise">×</button>
+    <div class="surprise-photo"><img src="assets/photos/sujith/849506293_1098542522806078_8261157818366168201_n.png" alt="Sujith on his birthday"></div>
+    <p class="eyebrow">THE WISH IS YOURS</p><h2 id="candle-surprise-title">Happy Birthday,<br><em>Sujith!</em></h2>
+    <p class="surprise-copy">Your birthday message is playing. Open your gift for one final little surprise.</p>
+    <div class="birthday-voice-status" hidden aria-live="polite"><span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>YOUR BIRTHDAY MESSAGE IS PLAYING</span></div>
+    <button class="primary-button" type="button" data-action="reveal-gift">OPEN YOUR GIFT <span>↗</span></button>
+  </dialog>
+</body>
+</html>

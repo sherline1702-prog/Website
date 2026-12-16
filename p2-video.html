@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="A birthday video, made with love for Sujith.">
+  <title>For Sujith, with love</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      display: grid;
+      min-height: 100svh;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      gap: 18px;
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+      background: radial-gradient(ellipse at 50% 0, #173048, #080b10 60%);
+      color: #fff;
+      font: 500 15px/1.5 "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    header { align-self: end; }
+    .eyebrow { margin: 0 0 6px; color: #a8dffc; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+    h1 { margin: 0; font: 500 clamp(24px, 7vw, 38px)/1.15 Georgia, serif; }
+    main { display: grid; width: min(100%, 480px); align-content: center; justify-items: center; gap: 14px; }
+    video { display: block; width: 100%; max-height: 72svh; border: 1px solid #ffffff2e; border-radius: 12px; background: #000; object-fit: contain; box-shadow: 0 18px 60px #0009; }
+    button { min-height: 44px; padding: 0 20px; border: 1px solid #9ad8f3; border-radius: 999px; background: #c9efff; color: #102c3d; cursor: pointer; font: inherit; font-weight: 700; }
+    .scan-handoff { width: 100%; display: grid; gap: 14px; }
+    .scan-handoff label { display: grid; gap: 6px; color: #a8dffc; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-align: left; }
+    .scan-handoff input { width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid #8eb6cb; border-radius: 8px; background: #101c26; color: #fff; font: inherit; }
+    .scan-password { margin: 0; padding: 12px; border: 1px solid #ffffff2e; border-radius: 8px; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: .16em; }
+    .scan-handoff button { width: 100%; }
+    .scan-code { margin: 0; color: #fff; font-size: 24px; font-weight: 800; letter-spacing: .16em; }
+    .story-video-link { display: block; padding: 12px; border: 1px solid #9ad8f3; border-radius: 999px; background: #c9efff; color: #102c3d; font-weight: 700; text-decoration: none; }
+    p[role="status"] { min-height: 1.5em; margin: 0; color: #c4dce8; font-size: 13px; }
+    footer { align-self: start; color: #9cb4c0; font: italic 16px Georgia, serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">A LITTLE BIRTHDAY SURPRISE</p>
+    <h1>For you, Sujith ♡</h1>
+  </header>
+  <main>
+    <section class="scan-handoff" id="scan-handoff" hidden>
+      <p class="eyebrow">SCAN RECEIVED · ENTER THE SHORT CODE ON THE WEBSITE</p>
+      <label for="scan-link">YOUR LINK
+        <input id="scan-link" type="text" readonly>
+      </label>
+      <button id="copy-link-button" type="button">COPY LINK</button>
+      <div>
+        <label>SHORT LINK CODE</label>
+        <p class="scan-code" id="scan-code"></p>
+      </div>
+      <div>
+        <label for="scan-password">YOUR PASSWORD</label>
+        <p class="scan-password" id="scan-password"></p>
+      </div>
+      <p id="scan-status" role="status" aria-live="polite">Registering your scan…</p>
+      <a class="story-video-link" href="assets/photos/Story/story.mp4">OPEN THE STORY VIDEO</a>
+    </section>
+    <section id="video-content">
+      <video id="birthday-video" src="assets/photos/Story/story.mp4" controls playsinline preload="none" aria-label="Sujith's birthday story video"></video>
+      <button id="sound-button" type="button" aria-pressed="false">TURN SOUND ON</button>
+      <p id="video-status" role="status" aria-live="polite">Your story video is ready…</p>
+    </section>
+  </main>
+  <footer>Made with all our love.</footer>
+  <script src="firebase-config.js"></script>
+  <script>
+    const video = document.querySelector("#birthday-video");
+    const soundButton = document.querySelector("#sound-button");
+    const status = document.querySelector("#video-status");
+    const scanHandoff = document.querySelector("#scan-handoff");
+    const videoContent = document.querySelector("#video-content");
+    const scanStatus = document.querySelector("#scan-status");
+    const linkInput = document.querySelector("#scan-link");
+    const passwordOutput = document.querySelector("#scan-password");
+    const sessionId = new URLSearchParams(location.search).get("c");
+    const codeOutput = document.querySelector("#scan-code");
+
+    video.muted = true;
+    video.volume = 1;
+
+    async function registerScan() {
+      scanHandoff.hidden = false;
+      videoContent.hidden = true;
+      linkInput.value = location.href;
+      codeOutput.textContent = sessionId || "";
+      passwordOutput.textContent = window.BIRTHDAY_SURPRISE_PASSWORD || "Not configured";
+      const databaseURL = window.BIRTHDAY_FIREBASE_CONFIG?.databaseURL;
+      if (!databaseURL || !/^https:\/\//i.test(databaseURL)) {
+        scanStatus.textContent = "The scan service is not configured yet. Ask the website owner to finish Firebase setup.";
+        return;
+      }
+      if (!/^[A-HJ-NP-Z2-9]{8}$/i.test(sessionId || "")) {
+        scanStatus.textContent = "This scan link is invalid or expired. Scan a new QR code from the home page.";
+        return;
+      }
+      try {
+        const endpoint = `${databaseURL.replace(/\/+$/, "")}/surpriseSessions/${sessionId}.json`;
+        const response = await fetch(endpoint, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scanned: true })
+        });
+        if (!response.ok) throw new Error(`Firebase rejected the scan (${response.status}). The QR code may have expired.`);
+        scanStatus.textContent = "Scan received! Enter the short code and password on the home page.";
+      } catch (error) {
+        console.error("Unable to register the birthday QR scan.", error);
+        scanStatus.textContent = `${error.message} Please scan a fresh QR code.`;
+      }
+    }
+
+    if (sessionId) registerScan();
+    else {
+      scanHandoff.hidden = true;
+      videoContent.hidden = false;
+      video.preload = "auto";
+      video.load();
+    }
+
+    document.querySelector("#copy-link-button").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(linkInput.value);
+        scanStatus.textContent = "Link copied. Enter the short code and password on the home page.";
+      } catch (error) {
+        console.error("Unable to copy the birthday scan link.", error);
+        linkInput.select();
+        scanStatus.textContent = "Select and copy the link above, or type the short code, then enter the password on the home page.";
+      }
+    });
+
+    video.addEventListener("canplay", () => {
+      status.textContent = "Your story video is ready. Tap to hear the sound. ♡";
+    });
+    video.addEventListener("playing", () => {
+      status.textContent = "Your story video, just for you. ♡";
+    });
+    video.addEventListener("waiting", () => {
+      status.textContent = "The video is buffering. Check your connection and try again.";
+    });
+    video.addEventListener("error", () => {
+      const message = video.error?.code === MediaError.MEDIA_ERR_DECODE || video.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+        ? "This story video could not play on this browser. Check that story.mp4 is a browser-compatible MP4."
+        : "The story video could not load. Check your connection and that story.mp4 was published.";
+      status.textContent = message;
+    });
+    soundButton.addEventListener("click", () => {
+      video.muted = false;
+      video.volume = 1;
+      video.play().then(() => {
+        soundButton.setAttribute("aria-pressed", "true");
+        soundButton.textContent = "SOUND ON";
+        status.textContent = "Your story video, just for you. ♡";
+      }).catch(error => {
+        console.error("Unable to play the story video with sound.", error);
+        status.textContent = "Tap play on the story video, then turn the sound on.";
+      });
+    });
+    if (!sessionId) {
+      video.play().catch(() => {
+        status.textContent = "Tap play on the story video or turn the sound on to start.";
+      });
+    }
+  </script>
+</body>
+</html>

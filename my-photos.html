@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff">
+  <meta name="description" content="Save your own favorite photos in a private album on this device.">
+  <title>My Photos — For Sujith, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="my-photos.css">
+  <script src="script.js" defer></script>
+  <script src="my-photos.js" defer></script>
+</head>
+<body data-page="my-photos">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-seal">S</span><span>SUJITH'S<br><small>BIRTHDAY STORY</small></span></a>
+    <nav class="main-nav" aria-label="Birthday pages">
+      <a href="index.html"><span>⌂</span> HOME</a>
+      <a href="people.html"><span>♡</span> FAMILY</a>
+      <a href="girlfriend.html"><span>♡</span> CAROLINE</a>
+      <a href="friends.html"><span>♧</span> FRIENDS</a>
+      <a href="game.html"><span>▦</span> PUZZLE</a>
+      <a class="current" href="my-photos.html"><span>▧</span> MY PHOTOS</a>
+      <a href="letter.html"><span>✉</span> LETTER</a>
+      <a href="celebration.html"><span>✹</span> FINALE</a>
+    </nav>
+    <button class="music-options-toggle" type="button" aria-label="Choose a song on YouTube">SONGS</button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main class="my-photos-page">
+    <section class="page-masthead my-photos-masthead">
+      <p class="eyebrow">CHAPTER 05 · YOUR OWN LITTLE ALBUM</p>
+      <h1>Save a moment<br><em>to keep.</em></h1>
+      <p>Add a favorite photo or paste one from your clipboard. It stays saved in this browser on this device.</p>
+      <span class="masthead-doodle">♡</span>
+    </section>
+    <section class="photo-save-section" aria-labelledby="photo-save-title">
+      <div class="photo-save-card">
+        <p class="eyebrow">JUST FOR YOU</p>
+        <h2 id="photo-save-title">Add your <em>favorite photo.</em></h2>
+        <p class="photo-save-intro">Choose a picture from your device, or copy an image and paste it anywhere on this page.</p>
+        <label class="photo-upload-button" for="personal-photo-input">CHOOSE A PHOTO <span>↑</span></label>
+        <input id="personal-photo-input" class="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp">
+        <p class="photo-file-hint">JPG, PNG, WEBP, GIF, AVIF, or BMP · Up to 15 MB each</p>
+        <div class="photo-paste-target" id="photo-paste-target" tabindex="0">
+          <span class="paste-symbol" aria-hidden="true">▧</span>
+          <strong>Or paste an image here</strong>
+          <span>Copy a photo first, then press Ctrl+V (⌘V on Mac).</span>
+        </div>
+        <form class="photo-save-form" id="photo-save-form" hidden>
+          <div class="photo-pending-preview"><img id="photo-pending-image" alt="Preview of your photo to save"></div>
+          <label class="photo-name-label" for="photo-name">PHOTO NAME <span>(optional)</span></label>
+          <input id="photo-name" class="photo-name-input" type="text" maxlength="80" placeholder="A favorite memory">
+          <div class="photo-save-actions">
+            <button class="primary-button" type="submit">SAVE MY PHOTO <span>♡</span></button>
+            <button class="text-button" id="photo-cancel" type="button">CANCEL</button>
+          </div>
+        </form>
+        <p class="photo-save-status" id="photo-save-status" role="status" aria-live="polite">Your photos are saved only in this browser. They are not uploaded or shared.</p>
+      </div>
+    </section>
+    <section class="saved-photos-section" aria-labelledby="saved-photos-title">
+      <div class="saved-photos-heading">
+        <div><p class="eyebrow">KEPT ON THIS DEVICE</p><h2 id="saved-photos-title">Your saved photos.</h2></div>
+        <span class="saved-photo-count" id="saved-photo-count">0 PHOTOS</span>
+      </div>
+      <p class="empty-photo-album" id="empty-photo-album">Your album is empty for now. Add a photo above and save it to keep it here.</p>
+      <div class="saved-photo-grid" id="saved-photo-grid" aria-live="polite"></div>
+    </section>
+    <section class="photo-storage-note">
+      <span class="handwritten">A little album, just for you ♡</span>
+      <p>Saved photos stay in this browser on this device. They are not sent to the website. Clearing browser data or switching devices will remove or hide this album.</p>
+    </section>
+    <section class="page-next"><span class="handwritten">a little note is waiting for you ♡</span><a class="primary-button" href="letter.html">NEXT: THE LETTER <b>↗</b></a></section>
+  </main>
+  <footer class="site-footer"><a href="game.html">← PHOTO PUZZLE</a><span>YOUR PHOTOS · SAVED ON THIS DEVICE</span><a href="letter.html">NEXT: THE LETTER →</a></footer>
+  <button class="floating-sparkle" type="button" data-action="sparkle-toast" aria-label="Send a little sparkle">✧</button>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

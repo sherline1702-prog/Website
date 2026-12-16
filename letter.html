@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff"><meta name="description" content="A birthday letter for Jerry, held just for him.">
+  <title>A Letter to Keep — For Jerry, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body data-page="letter">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-seal">J</span><span>JERRY'S<br><small>BIRTHDAY STORY</small></span></a>
+    <nav class="main-nav" aria-label="Birthday pages"><a href="index.html"><span>⌂</span> HOME</a><a href="people.html"><span>♡</span> FAMILY</a><a href="girlfriend.html"><span>♡</span> CAROLINE</a><a href="friends.html"><span>♧</span> FRIENDS</a><a href="game.html"><span>▦</span> PUZZLE</a><a href="my-photos.html"><span>▧</span> MY PHOTOS</a><a class="current" href="letter.html"><span>✉</span> LETTER</a><a href="celebration.html"><span>✹</span> FINALE</a></nav>
+    <button class="music-options-toggle" type="button" aria-label="Choose a song on YouTube">SONGS</button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main class="letter-page">
+    <section class="page-masthead masthead-letter"><p class="eyebrow">CHAPTER 06 · A LETTER FOR YOU</p><h1>A little note<br><em>from the heart.</em></h1><p>Enter the secret code to read your letter.</p><span class="masthead-doodle">♡</span></section>
+    <section class="letter-lock-area">
+      <form class="letter-lock" id="letter-lock">
+        <div class="envelope-art" aria-hidden="true"><span class="envelope-heart">♡</span><span class="envelope-flap"></span></div>
+        <p class="eyebrow">A SEALED LETTER, JUST FOR YOU</p>
+        <h2>Know the <em>secret?</em></h2>
+        <div class="letter-hint-stages" aria-live="polite">
+          <p class="letter-hint-stage" data-hint-stage="1"><span>STAGE 1 · A LITTLE MYSTERY</span><strong>The key to this little secret is closer than you think… 💙</strong></p>
+          <p class="letter-hint-stage" data-hint-stage="2" hidden><span>STAGE 2 · A ROMANTIC CLUE</span><strong>The person who can unlock this is the same person this little surprise is made for. 😉</strong></p>
+          <p class="letter-hint-stage" data-hint-stage="3" hidden><span>STAGE 3 · THINK CAREFULLY</span><strong>You say this word every time someone asks who you are. Now use it to unlock your surprise. 🔐</strong></p>
+          <p class="letter-hint-stage" data-hint-stage="4" hidden><span>STAGE 4 · FROM THE HEART</span><strong>I've hidden a little piece of you here. Find the word that has belonged to you since the day you were born. ❤️</strong></p>
+        </div>
+        <button class="text-button letter-next-hint" type="button" data-next-hint>SHOW STAGE 2 <span>↓</span></button>
+        <label for="letter-code">ENTER YOUR SECRET CODE</label>
+        <div class="code-field"><input id="letter-code" type="password" autocomplete="off" required aria-describedby="letter-error"><button type="submit" aria-label="Unlock letter">↗</button></div>
+        <p class="lock-error" id="letter-error" aria-live="polite"></p>
+        <button class="text-button" id="open-letter-button" type="button" hidden>OPEN YOUR LETTER ↗</button>
+        <span class="handwritten">one little key, one big letter ✧</span>
+      </form>
+    </section>
+    <article class="birthday-letter hidden-letter" id="birthday-letter" aria-hidden="true" inert>
+      <div class="letter-topline"><span>JERRY, XX</span><span>LETTER 01 · BY CAROLINE</span></div>
+      <div class="letter-language-switch" role="group" aria-label="Choose letter language">
+        <button type="button" data-letter-language="english" aria-pressed="false">ENGLISH</button>
+        <button type="button" data-letter-language="tanglish" aria-pressed="true">TANGLISH</button>
+      </div>
+      <div class="letter-number-switch" role="group" aria-label="Choose letter">
+        <button type="button" data-letter-number="1" aria-pressed="true">LETTER 01 · CAROLINE</button>
+        <button type="button" data-letter-number="2" aria-pressed="false">LETTER 02</button>
+      </div>
+      <button class="text-button letter-action" type="button" data-action="reopen-letter">READ AGAIN ↻</button>
+      <button class="text-button letter-action copy-letter" type="button" data-action="copy-letter">COPY LETTER ⧉</button>
+      <div class="letter-content">
+        <p class="eyebrow">A LETTER YOU CAN KEEP FOREVER</p>
+        <section class="letter-language" id="letter-english" hidden>
+          <div class="letter-copy-number" data-letter-copy-number="1">
+            <h2>Dear Sujith,</h2>
+            <p>Wish you many more happy returns of the day! Stay happy throughout your life. Whatever ups and downs come into life, I will always stand beside you. I get angry only because I need you to understand me and understand my feelings. I never argue with you with the intention of winning. The only thing I want is for my reason to be valid.</p>
+            <p>In my life, I have never received this much love and affection from anywhere else. I have received all this love and affection only from you. ❤️🫂 I feel incredibly lucky to have you in my life. You are the only person who makes me feel truly valued.</p>
+            <p>Even if you treat me lightly, it hurts me a lot.</p>
+            <p class="letter-signoff">Happy birthday, my dear! 🫠❤️💎<br><em>With all my love, Caroline.</em></p>
+            <p class="letter-note"><strong>Notes</strong>There is still a lot more I want to say. I will tell you in person. 🫶🏻</p>
+          </div>
+          <div class="letter-copy-number" data-letter-copy-number="2" hidden>
+            <h2>Dear Sujith,</h2>
+            <p>Happy birthday, Sujith (Jerry)! 🫶🏻 I hope you're always happy, and that everything you set your mind to comes true. 🤞🏻 Please don't ever put yourself down, whatever the situation. To the people who have known you all this time, you have always been the best, Sujith. 💯</p>
+            <p>Thank you for being there for me. You're the one who has put up with my teasing, my mood swings, and whatever I happen to say. 😅 There's something I've wanted to tell you: you've asked me so many times, "Why don't you talk to other boys, Sujith?" I don't really know why. I think I'm emotionally connected to you. 🤭</p>
+            <p>People say that when you manifest something, it can happen. So this is what I'm manifesting: I hope our friendship lasts for life. I know I've been the reason for some of the problems between us. 😓 I promise that whenever you need me, I'll be there for you, Mr. Jerry. 😊</p>
+            <p>You've told me that nobody gives you time. But you have such a big family, Sujith, and Caroline is there too. And I'll always be a small part of your life as well.</p>
+            <p>I'm so sorry for hurting you so much. 💔 Things aren't okay between us right now, but I believe they won't always be this way. I hope everything gets better after college. I'm truly sorry for all the times I hurt you, knowingly or unknowingly. 😢</p>
+            <p>Time may change, people may change, and situations may change, but I hope our Tom and Jerry relationship never does. I hope it always stays just like this. Always be happy.</p>
+            <p>Whenever I hear the name Sujith, I remember your smiling face. I feel guilty that I couldn't protect that smile. I hope you're happy forever. ♾️</p>
+            <p class="letter-signoff">Happy birthday, Sujith. 🫶🏻<br><em>Be happy, always.</em></p>
+            <p class="letter-note"><strong>Notes</strong>Bro, I wrote this letter back in October, so I wrote it for the situation we were in then. I made my part of the letter longer because, honestly, I was being a little selfish—I wanted to show you how I felt. But it really wasn't as big a deal as it might seem.</p>
+          </div>
+        </section>
+        <section class="letter-language" id="letter-tanglish">
+          <div class="letter-copy-number" data-letter-copy-number="1">
+            <h2>Dear Sujith,</h2>
+            <p>Wish you many more happy returns of the day da! Life long happy ah iru. Life la evlo ups and downs vanthalum na un koodave than irupen. Na kovapadurathu unna enaku puriya vekkanum, en feelings ah puriya vekkanum nu than. Unkooda argue panni na win pannanum ngra intention la lam illa. Andha reason valid ah irukanum ngra ore oru vishayam than enaku venum.</p>
+            <p>En life la ivlo paasam, ivlo anbu vera yengayum irundhu enaku kedaichathe illa. Unkitta irundhu mattum than ivlo anbum paasamum enaku kedaichiruku. ❤️🫂 Ne life la kedaichathuku na avalo lucky... ena mathikira Orry oru person ne matu than ipothum yethpothum ne lite ah mathikati kuda avalo kastama irukum.</p>
+            <p class="letter-signoff">Happy b'day thangame 🫠❤️💎<br><em>With all my love, Caroline.</em></p>
+            <p class="letter-note"><strong>Notes</strong>Neriya solanum... Nerula solren. Ipothaiki Happy B'day thangame 🫶🏻❤️</p>
+          </div>
+          <div class="letter-copy-number" data-letter-copy-number="2" hidden>
+            <h2>Dear Sujith,</h2>
+            <p>Happy Birthday sujitheyyyy (Jerryyyyy 🫶🏻) nee eppovum happy ah iru, nee nenachalum athu nadakkum 🤞🏻. And please unna neeye down pannikatha, endha situation vandhalum. Ithu varaikum unnai paathavangalukku nee enakku ennaikume best ah tha irundhurka, sujitheyyy 💯.</p>
+            <p>Thank you for being with me. Nee mattum tha ennoda torture ah, mood swings ah, apro naa enna sonnalum bear pannitu irundhurka 😅. And naa ungita onnu sollanum: nee romba naal ah engita ketta, “Nee boys ta pesa mata, why Sujith?” nu. I don't know… I'm emotionally connected with you 🤭.</p>
+            <p>Actually namma oru vishayatha manifest panna andha vishayam nadakkum nu solluvanga. So naa ippo manifest panra oru vishayam enna na, indha friendship life long irukanum nu nenaikren. But namma friendship la problem varathukku naandha reason ah iruken nu enakku theriyum 😓. I'll promise you, whenever you need, I'll be there for you, Mr. Jerry 😊.</p>
+            <p>Nee enta sollirka unakku yaarum time kuduka matanga nu. But unakku avlo periya family irukku, sujitheyyy. Apro Caroline iruka, and naanum un life la oru chinna part ah eppovum irupen.</p>
+            <p>Sorry for hurting you this much 💔. But ippo situation sari illa, sujitheyyy 🥺. Eppovum ipdiye irukathu. After college ellame sari aagirum nu namburen. Ithuvuraikum unna therinjum theriyamalum romba hurt pannathukku romba sorry 😢.</p>
+            <p>Time maaralam, persons maaralam, situation maaralam. Aana edhu maarunalum namma Tom and Jerry relationship maarathunu namburen. Happy ah iru eppovum.</p>
+            <p>Sujith nu sonnale enakku nyabagam varathu unnoda andha smiley face tha. Aana adha ennala kaaka mudiyama pochu nu enakku guilt ah irukku. Be happy forever ♾️.</p>
+            <p class="letter-signoff">Happy birthday, sujitheyyy 🫶🏻<br><em>Eppovum happy ah iru.</em></p>
+            <p class="letter-note"><strong>Notes</strong>Bro, indha letter-ah October-la ezhuthunen. Appo namma irundha situation-ku etha maadhiri dhaan ezhuthunen. En part letter-ah konjam perusa ezhuthitten; un kitta en feelings-ah kaattanum nu naan konjam selfish-ah irundhen. Aana adhu nenakkura alavukku periya vishayam illa.</p>
+          </div>
+        </section>
+      </div>
+      <span class="letter-corner">✧</span>
+    </article>
+    <section class="read-when-section" id="read-when-section" hidden><div class="section-heading"><p class="eyebrow">LITTLE LETTERS FOR THE IN-BETWEENS</p><h2>Read this <em>when…</em></h2><p class="section-intro">No password, no order, no occasion needed. Open whichever note feels right.</p></div><div class="when-grid" id="when-grid"></div></section>
+    <section class="page-next"><span class="handwritten">we saved the candles for you ♡</span><a class="primary-button" href="celebration.html">MAKE A WISH <b>↗</b></a></section>
+  </main>
+  <footer class="site-footer"><a href="my-photos.html">← MY PHOTOS</a><span>CHAPTER SIX · THE LETTER</span><a href="celebration.html">NEXT: THE FINALE →</a></footer>
+  <button class="floating-sparkle" type="button" data-action="sparkle-toast" aria-label="Send a little sparkle">✧</button><button class="back-top" type="button" aria-label="Back to top">↑</button><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="message-dialog" id="message-dialog"><button class="modal-close" type="button" data-close aria-label="Close note">×</button><span class="modal-ornament">♡ ✧ ♡</span><p class="eyebrow">A LITTLE NOTE FOR YOU</p><h2></h2><p class="dialog-copy"></p><button class="text-button" type="button" data-close>KEEP EXPLORING ↗</button></dialog>
+</body>
+</html>

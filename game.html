@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff">
+  <meta name="description" content="Put Sujith's birthday photo back together to reveal a video surprise.">
+  <title>The Birthday Puzzle — For Sujith, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-page="game">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-seal">S</span><span>SUJITH'S<br><small>BIRTHDAY STORY</small></span></a>
+    <nav class="main-nav" aria-label="Birthday pages">
+      <a href="index.html"><span>⌂</span> HOME</a>
+      <a href="people.html"><span>♡</span> FAMILY</a>
+      <a href="girlfriend.html"><span>♡</span> CAROLINE</a>
+      <a href="friends.html"><span>♧</span> FRIENDS</a>
+      <a class="current" href="game.html"><span>▦</span> PUZZLE</a>
+      <a href="my-photos.html"><span>▧</span> MY PHOTOS</a>
+      <a href="letter.html"><span>✉</span> LETTER</a>
+      <a href="celebration.html"><span>✹</span> FINALE</a>
+    </nav>
+    <button class="music-options-toggle" type="button" aria-label="Choose a song on YouTube">SONGS</button>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main class="puzzle-page">
+    <section class="page-masthead puzzle-masthead">
+      <p class="eyebrow">CHAPTER 04 · A LITTLE CHALLENGE</p>
+      <h1>Put the moment<br><em>back together.</em></h1>
+      <p>Piece together a favorite photo to unlock a birthday video for Sujith.</p>
+      <span class="masthead-doodle">✧</span>
+    </section>
+    <section class="puzzle-section" aria-labelledby="puzzle-title">
+      <div class="puzzle-intro">
+        <p class="eyebrow">HOW TO PLAY</p>
+        <h2 id="puzzle-title">One photo. <em>Sixteen pieces.</em></h2>
+        <p>Drag a piece into its place, or tap a piece and then the square where it belongs.</p>
+      </div>
+      <div class="puzzle-toolbar">
+        <p class="puzzle-progress" id="puzzle-progress" aria-live="polite">0 of 16 pieces placed</p>
+        <button class="outline-button" id="puzzle-shuffle" type="button">SHUFFLE &amp; RESTART <span>↻</span></button>
+      </div>
+      <p class="puzzle-status" id="puzzle-status" role="status" aria-live="polite">Choose a piece to begin.</p>
+      <div class="puzzle-layout">
+        <div class="puzzle-board-wrap">
+          <div class="puzzle-board" id="puzzle-board" aria-label="Birthday photo puzzle board"></div>
+          <p class="puzzle-board-caption">The birthday memory, waiting to be revealed.</p>
+        </div>
+        <aside class="puzzle-tray-wrap" aria-label="Loose puzzle pieces">
+          <div class="puzzle-tray-heading"><span>YOUR PIECES</span><span>16</span></div>
+          <div class="puzzle-tray" id="puzzle-tray"></div>
+        </aside>
+      </div>
+      <section class="puzzle-reward" id="puzzle-reward" aria-labelledby="puzzle-reward-title" hidden>
+        <div class="reward-copy">
+          <p class="eyebrow">YOU DID IT · HAPPY BIRTHDAY, SUJITH</p>
+          <h2 id="puzzle-reward-title" tabindex="-1">The picture is whole.<br><em>Now for the surprise.</em></h2>
+          <p>Scan this code with your phone to open a birthday memory.</p>
+        </div>
+        <div class="reward-qr-wrap">
+          <div class="reward-qr" id="puzzle-qr" role="img" aria-label="QR code that opens the birthday video"></div>
+          <p class="qr-caption">SCAN TO WATCH</p>
+          <p class="qr-help" id="qr-help">For phone scanning, publish the scrapbook at a public HTTPS address first.</p>
+        </div>
+      </section>
+    </section>
+    <section class="puzzle-next">
+      <span class="handwritten">Save a favorite of your own, too ♡</span>
+      <a class="primary-button" href="my-photos.html">NEXT: MY PHOTOS <span>↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="friends.html">← FRIENDS</a><span>A LITTLE BIRTHDAY CHALLENGE</span><a href="my-photos.html">NEXT: MY PHOTOS →</a></footer>
+  <button class="floating-sparkle" type="button" data-action="sparkle-toast" aria-label="Send a little sparkle">✧</button>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
