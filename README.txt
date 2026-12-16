@@ -1,8 +1,8 @@
-Add photos to the folders inside photos\. The supplied images are already wired
-into the website by their existing filenames:
+Photo groups are kept in separate folders. The current website references the
+actual supplied filenames in script.js:
 
-  photos\sujith\                      Sujith's portraits and page background
-  photos\family\                      Family gallery
-  photos\caroline\                    Caroline and Sujith photos
+  family\    family photos
+  sujith\    Sujith's portraits and background
+  caroline\  Caroline and Sujith photos
 
-See the project-root README.txt for customization and gallery instructions.
+See the project-root README.txt for full photo and editing instructions.
